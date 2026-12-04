@@ -1,400 +1,502 @@
+
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Beebee ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For PENGUIN ♡</title>
 
-<style>
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    text-align:center;
-    overflow:hidden;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
-    background-image:url("simu1.jpeg");
-    background-size:contain;
-    background-position:center center;
-    background-repeat:no-repeat;
-    background-color:black;
-}
-
-body::before{
-    content:"";
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.35);
-    z-index:-1;
-}
-
-.page{
-    display:none;
-    height:100vh;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    padding:20px;
-}
-
-.active{
-    display:flex;
-}
-
-h1,h2,p{
-    color:white;
-    text-shadow:2px 2px 10px black;
-}
-
-p{
-    font-size:22px;
-    max-width:800px;
-    line-height:1.8;
-}
-
-button{
-    margin-top:25px;
-    padding:14px 30px;
-    font-size:18px;
-    border:none;
-    border-radius:12px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover{
-    transform:scale(1.05);
-}
-
-.next{
-    background:#ff69b4;
-    color:white;
-}
-
-.yes{
-    background:#4CAF50;
-    color:white;
-}
-
-.no{
-    background:#ff4d4d;
-    color:white;
-}
-
-input{
-    padding:12px;
-    font-size:18px;
-    border-radius:10px;
-    border:none;
-    text-align:center;
-}
-
-.radhe{
-    font-size:60px;
-    color:#ffd700;
-    animation:glow 1s infinite alternate;
-}
-
-@keyframes glow{
-    from{
-        text-shadow:0 0 10px #ffd700;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    to{
-        text-shadow:0 0 40px #ffffff;
-    }
-}
 
-.floating{
-    position:absolute;
-    font-size:30px;
-    animation:floatUp 5s linear infinite;
-    pointer-events:none;
-}
-
-@keyframes floatUp{
-    from{
-        transform:translateY(100vh);
-        opacity:1;
+    :root {
+      --gold: #e9c98d;
+      --cream: #fff3df;
+      --wine: #3c101e;
     }
-    to{
-        transform:translateY(-100px);
-        opacity:0;
-    }
-}
-</style>
 
+    body {
+      min-height: 100vh;
+      background: #17070e;
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 22px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%,
+          rgba(139, 42, 64, .55) 0%,
+          transparent 48%),
+        radial-gradient(ellipse at 10% 90%,
+          rgba(121, 65, 46, .25),
+          transparent 40%),
+        linear-gradient(140deg, #17070e, #38101f 55%, #16070e);
+    }
+
+    .glow {
+      position: absolute;
+      z-index: -1;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(225, 171, 105, .12);
+      filter: blur(80px);
+      animation: breathe 5s ease-in-out infinite alternate;
+    }
+
+    .glow.one {
+      top: -130px;
+      left: -100px;
+    }
+
+    .glow.two {
+      right: -130px;
+      bottom: -140px;
+      animation-delay: -2s;
+    }
+
+    .frame {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(233, 201, 141, .35);
+      pointer-events: none;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 17px;
+      background: #28101a;
+      padding: 4px;
+    }
+
+    .frame::before {
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .frame::after {
+      bottom: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .content {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      animation: appear 1.5s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 23px;
+      letter-spacing: 10px;
+      margin-bottom: 15px;
+      opacity: .9;
+    }
+
+    .script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(44px, 8vw, 76px);
+      line-height: 1.25;
+      font-weight: 400;
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(233, 201, 141, .15);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(55px, 12vw, 112px);
+      line-height: 1.05;
+      letter-spacing: 5px;
+      font-weight: 500;
+      margin: 9px 0 20px;
+      background: linear-gradient(
+        100deg, #fff3df, #e9c98d, #fff6e8, #d8ae70
+      );
+      background-size: 250% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 7s linear infinite;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 23px auto;
+      color: var(--gold);
+    }
+
+    .divider span {
+      height: 1px;
+      width: 65px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider span:last-child {
+      transform: rotate(180deg);
+    }
+
+    .message {
+      max-width: 450px;
+      margin: 0 auto;
+      color: rgba(255, 243, 223, .82);
+      font-size: 13px;
+      line-height: 2.1;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .heart {
+      display: inline-block;
+      color: #e9a0aa;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 37px;
+    }
+
+    button {
+      cursor: pointer;
+      font: inherit;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      border: 1px solid var(--gold);
+      padding: 15px 28px;
+      background: linear-gradient(135deg, #e9c98d, #c99b5a);
+      color: #32111c;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 5px 30px rgba(211, 167, 101, .13);
+    }
+
+    .primary:hover {
+      box-shadow: 0 8px 35px rgba(211, 167, 101, .3);
+    }
+
+    .secondary {
+      border: 1px solid rgba(233, 201, 141, .45);
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, .025);
+      color: var(--cream);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      margin-top: 44px;
+      color: rgba(255, 243, 223, .48);
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0;
+      pointer-events: none;
+      animation: twinkle var(--duration, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: #e9a0aa;
+      opacity: 0;
+      pointer-events: none;
+      animation: floatUp var(--duration, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(15, 4, 10, .93);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal.show {
+      display: flex;
+      animation: appear .5s ease both;
+    }
+
+    .modal-card {
+      max-width: 460px;
+      width: 100%;
+      padding: 40px 24px;
+      text-align: center;
+      border: 1px solid rgba(233, 201, 141, .5);
+      background: linear-gradient(145deg, #3c101e, #1d0912);
+    }
+
+    .modal-card p {
+      margin: 20px 0 27px;
+      color: rgba(255, 243, 223, .8);
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .close {
+      margin-top: 18px;
+      border: none;
+      background: transparent;
+      color: #e9c98d;
+      font-size: 11px;
+      letter-spacing: 2px;
+      padding: 10px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes breathe {
+      from { transform: scale(.85); opacity: .6; }
+      to { transform: scale(1.15); opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.2); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .12; transform: scale(.8) rotate(0); }
+      50% { opacity: .9; transform: scale(1.2) rotate(35deg); }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) rotate(0); }
+      15% { opacity: .45; }
+      85% { opacity: .3; }
+      100% { opacity: 0; transform: translateY(-110vh) rotate(35deg); }
+    }
+
+    @media (max-width: 480px) {
+      .frame { inset: 10px; }
+      .eyebrow { letter-spacing: 3px; font-size: 9px; }
+      .message { font-size: 12px; }
+      .footer { margin-top: 32px; letter-spacing: 2px; }
+      .primary, .secondary { padding: 14px 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
-<div id="page1" class="page active">
-<h1>Hey Beebee ❤️</h1>
-
-<p>
-You are so important to me.<br>
-Your smile brightens my day.<br>
-Today I have something special for you...
-</p>
-
-<button class="next" onclick="nextPage(2)">
-Next ➜
-</button>
-</div>
-
-<div id="page2" class="page">
-<h1>A Little Secret 🤫</h1>
-
-<p>
-Whenever life gets difficult,
-thinking about you makes me smile.<br>
-Ready for a small Vrindavan quiz? 🌸
-</p>
-
-<button class="next" onclick="nextPage(3)">
-Continue ❤️
-</button>
-</div>
-
-<div id="page3" class="page">
-<h1>Vrindavan Question 1 🌸</h1>
-
-<p>
-Who is known as the Queen of Vrindavan?
-</p>
-
-<button class="next" onclick="nextPage(4)">
-Radha Rani ❤️
-</button>
-</div>
-
-<div id="page4" class="page">
-<h1>Question 2 🌸</h1>
-
-<p>
-Who stole butter in Gokul? 😏
-</p>
-
-<button class="next" onclick="nextPage(5)">
-Krishna 💙
-</button>
-</div>
-
-<div id="page5" class="page">
-<h1>Question 3 🌸</h1>
-
-<p>
-Which place is famous for Prem Mandir?
-</p>
-
-<button class="next" onclick="nextPage(6)">
-Vrindavan ❤️
-</button>
-</div>
-
-<div id="page6" class="page">
-<h1>Question 4 🌸</h1>
-
-<p>
-Who is Krishna's eternal beloved?
-</p>
-
-<button class="next" onclick="nextPage(7)">
-Radha ❤️
-</button>
-</div>
-
-<div id="page7" class="page">
-<h1>Question 5 🌸</h1>
-
-<p>
-What is the most beautiful thing in devotion?
-</p>
-
-<button class="next" onclick="nextPage(8)">
-Pure Love ❤️
-</button>
-</div>
-
-<div id="page8" class="page">
-<h1>One Important Question 😏</h1>
-
-<p>
-Who is my favourite person in this whole world?
-</p>
-
-<input
-id="favName"
-type="text"
-placeholder="Type the name..."
-
->
-
-<button class="next" onclick="checkName()">
-Submit ❤️
-</button>
-</div>
-
-<div id="page9" class="page">
-<h1>Do You Love Me? ❤️</h1>
-
-<button class="yes" onclick="nextPage(11)">
-YES 💖
-</button>
-
-<button class="no" onclick="nextPage(10)">
-NO 😒
-</button>
-</div>
-
-<div id="page10" class="page">
-<h1>Do You Love Me More Than Yesterday? ❤️</h1>
-
-<p>
-I think that NO was clicked accidentally 😏
-</p>
-
-<button class="yes" onclick="nextPage(11)">
-YES ❤️
-</button>
-</div>
-<div id="page11" class="page">
-
-<h1>😏❤️</h1>
-
-<p>
-I think my Beebee said NO on 12th June at 1:00 PM 😏❤️
-<br><br>
-
-And is now getting ready to fulfill
-one special wish of mine 🎁✨
-<br><br>
-
-That makes me the happiest person in the world ❤️🥺
-</p>
-
-<button class="next" onclick="nextPage(12)">
-Continue ➜
-</button>
-
-</div>
-
-<div id="page12" class="page">
-
-<h1>🎂 HAPPY BIRTHDAY BEEBEE 🎂</h1>
-
-<p>
-On your special day, I want you to know how much you mean to me.<br><br>
-
-Thank you for every smile, every laugh, every memory and every moment.<br><br>
-
-You make life brighter simply by being in it.<br><br>
-
-May this year bring you happiness, success, peace and countless reasons to smile.<br><br>
-
-May all your dreams come true and may your heart always stay as beautiful as it is today.<br><br>
-
-And no matter where life takes us, you'll always have a special place in my heart. ❤️<br><br>
-
-And remember this:<br>
-"You are more than a best friend to me and I love you ❤️"
-</p>
-
-<button class="next" onclick="radhePage()">
-One Last Thing ✨
-</button>
-
-</div>
-
-<div id="page13" class="page">
-
-<div class="radhe">
-❤️ LOVE YOU FOREVER MY BEBEE ❤️
-</div>
-
-<h2>
-🌸 RADHE RADHE 🌸
-</h2>
-
-<p>
-May Radha Rani and Krishna always bless you with happiness,
-peace, love and togetherness forever. ❤️
-</p>
-
-</div>
-    
-<script>
-
-function show(id){
-
-document.querySelectorAll(".page").forEach(page=>{
-page.classList.remove("active");
-});
-
-document.getElementById(id).classList.add("active");
-
-}
-
-function nextPage(n){
-show("page"+n);
-}
-
-function checkName(){
-
-let name=
-document.getElementById("favName")
-.value
-.trim()
-.toUpperCase();
-
-if(name==="SIMU"){
-show("page9");
-}
-else{
-alert("Hint 😏❤️ : Starts with S");
-alert("Think carefully... she's the most special person in my life ❤️");
-}
-
-}
-
-function radhePage(){
-
-show("page13");
-
-setInterval(()=>{
-
-let item=document.createElement("div");
-
-item.className="floating";
-
-let things=[
-"❤️",
-"💖",
-"💕",
-"🌸",
-"✨",
-"RADHE ❤️",
-"KRISHNA 💙"
-];
-
-item.innerHTML=
-things[Math.floor(Math.random()*things.length)];
-
-item.style.left=Math.random()*100+"vw";
-
-document.body.appendChild(item);
-
-setTimeout(()=>{
-item.remove();
-},5000);
-
-},300);
-
-}
-
-</script>
-
+  <main class="slide">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="frame"></div>
+
+    <div id="sparkles"></div>
+    <div id="hearts"></div>
+
+    <section class="content">
+      <div class="eyebrow">A little world, made just for you</div>
+
+      <div class="ornament">✧ &nbsp; ♡ &nbsp; ✧</div>
+
+      <div class="script">Happy Birthday,</div>
+
+      <h1>PENGUIN</h1>
+
+      <div class="divider">
+        <span></span>
+        <div>♡</div>
+        <span></span>
+      </div>
+
+      <p class="message">
+        Today, the world celebrates you.<br>
+        And somewhere in this little corner of the universe,<br>
+        someone is celebrating the beautiful fact<br>
+        that <span class="heart">you exist.</span>
+      </p>
+
+      <div class="actions">
+        <button class="primary" id="openButton">
+          Open Your Surprise &nbsp; ♡
+        </button>
+
+        <button class="secondary" id="musicButton">
+          ♫ &nbsp; Music
+        </button>
+      </div>
+
+      <div class="footer">
+        Made with love, just for PENGUIN
+      </div>
+    </section>
+  </main>
+
+  <section class="modal" id="surprise" role="dialog"
+           aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="ornament">♡ ✧ ♡</div>
+      <div class="script" id="modalTitle">One little promise...</div>
+      <p>
+        This is only the beginning, PENGUIN.<br>
+        There are memories to revisit, words to share,<br>
+        and a whole lot of love waiting on the next pages.
+      </p>
+      <button class="primary" id="continueButton">
+        Our story awaits
+      </button>
+      <br>
+      <button class="close" id="closeButton">BACK TO THE BEGINNING</button>
+    </div>
+  </section>
+
+  <audio id="birthdayMusic" loop preload="none">
+    <source src="birthday-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const sparkleBox = document.getElementById('sparkles');
+    const heartBox = document.getElementById('hearts');
+
+    // Create a soft, starry background.
+    for (let i = 0; i < 32; i++) {
+      const star = document.createElement('span');
+      star.className = 'sparkle';
+      star.textContent = i % 3 === 0 ? '✦' : '·';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+      star.style.setProperty('--delay', (Math.random() * 5) + 's');
+      star.style.fontSize = (8 + Math.random() * 12) + 'px';
+      sparkleBox.appendChild(star);
+    }
+
+    // Let little hearts drift upward.
+    for (let i = 0; i < 12; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      heart.textContent = i % 2 === 0 ? '♡' : '♥';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.setProperty('--duration', (8 + Math.random() * 8) + 's');
+      heart.style.setProperty('--delay', (Math.random() * 12) + 's');
+      heart.style.fontSize = (12 + Math.random() * 14) + 'px';
+      heartBox.appendChild(heart);
+    }
+
+    const surprise = document.getElementById('surprise');
+
+    document.getElementById('openButton').addEventListener('click', () => {
+      surprise.classList.add('show');
+      document.getElementById('closeButton').focus();
+    });
+
+    document.getElementById('closeButton').addEventListener('click', () => {
+      surprise.classList.remove('show');
+      document.getElementById('openButton').focus();
+    });
+
+    document.getElementById('continueButton').addEventListener('click', () => {
+      alert('Slide 2 is our next step! We will build it together.');
+      surprise.classList.remove('show');
+    });
+
+    surprise.addEventListener('click', (event) => {
+      if (event.target === surprise) {
+        surprise.classList.remove('show');
+      }
+    });
+
+    // Music will work after birthday-music.mp3 is uploaded.
+    const music = document.getElementById('birthdayMusic');
+    const musicButton = document.getElementById('musicButton');
+
+    musicButton.addEventListener('click', async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicButton.textContent = '♫  Pause Music';
+        } catch (error) {
+          alert('We will add your birthday music file in a later step!');
+        }
+      } else {
+        music.pause();
+        musicButton.textContent = '♫  Music';
+      }
+    });
+  </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
